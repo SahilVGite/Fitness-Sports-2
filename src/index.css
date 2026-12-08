@@ -1,1 +1,203 @@
 @import 'tailwindcss';
+@import 'lenis/dist/lenis.css';
+
+@theme {
+  --color-ink: #090a09;
+  --color-panel: #121412;
+  --color-line: #272b26;
+  --color-bone: #f2f3ec;
+  --color-mute: #a2a89d;
+  --color-volt: #c9ff31;
+  --color-ember: #ff5b26;
+
+  --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --font-sans: 'Manrope Variable', system-ui, sans-serif;
+
+  --animate-spin-slow: spin 18s linear infinite;
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color-scheme: dark;
+    scrollbar-gutter: stable;
+  }
+
+  html.scroll-locked {
+    overflow: hidden;
+  }
+
+  body {
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--color-volt);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-volt);
+    outline-offset: 3px;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 0.98;
+    letter-spacing: 0.005em;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-volt);
+
+    &::before {
+      content: '';
+      width: 2rem;
+      height: 2px;
+      background: currentColor;
+    }
+  }
+
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--color-bone);
+  }
+
+  /* Gives masked heading lines room so tall letters are not clipped. */
+  .split-line-mask {
+    padding-top: 0.08em;
+    margin-top: -0.08em;
+  }
+
+  /* A soft light that follows the pointer (set --mx / --my from JS). */
+  .spotlight::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      22rem circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in srgb, var(--color-volt) 20%, transparent),
+      transparent 65%
+    );
+    opacity: 0;
+    transition: opacity 0.4s;
+    pointer-events: none;
+  }
+
+  .spotlight:hover::after {
+    opacity: 1;
+  }
+
+  /* Custom cursor follower */
+  .cursor-ring {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    translate: -50% -50%;
+    border: 1px solid var(--color-volt);
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition:
+      width 0.3s,
+      height 0.3s,
+      background-color 0.3s;
+  }
+
+  .cursor[data-state='hover'] .cursor-ring {
+    width: 3.25rem;
+    height: 3.25rem;
+    background: color-mix(in srgb, var(--color-volt) 14%, transparent);
+  }
+
+  .cursor[data-state='label'] .cursor-ring {
+    width: 5.5rem;
+    height: 5.5rem;
+    background: var(--color-volt);
+    color: var(--color-ink);
+  }
+
+  /* Range sliders (set --fill to the filled percentage) */
+  .range {
+    appearance: none;
+    width: 100%;
+    height: 1.5rem;
+    background: transparent;
+    cursor: pointer;
+
+    &::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 99px;
+      background: linear-gradient(to right, var(--color-volt) var(--fill), var(--color-line) var(--fill));
+    }
+
+    &::-webkit-slider-thumb {
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      margin-top: -7px;
+      border: 4px solid var(--color-volt);
+      border-radius: 99px;
+      background: var(--color-ink);
+    }
+
+    &::-moz-range-track {
+      height: 6px;
+      border-radius: 99px;
+      background: var(--color-line);
+    }
+
+    &::-moz-range-progress {
+      height: 6px;
+      border-radius: 99px;
+      background: var(--color-volt);
+    }
+
+    &::-moz-range-thumb {
+      width: 12px;
+      height: 12px;
+      border: 4px solid var(--color-volt);
+      border-radius: 99px;
+      background: var(--color-ink);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
